@@ -2,23 +2,23 @@
 
 An open-source [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server for [CyLab Security Academy](https://learn.cylabacademy.org) — the new platform behind PicoCTF. Lets AI agents browse, solve, and submit CTF challenges programmatically.
 
-**This is the first MCP server for the new CyLab Academy platform.** PicoCTF recently migrated from their legacy platform to an entirely new one with a different API. No existing integrations or automation tools existed for it — so we built one.
+**This is the first MCP server for the new CyLab Academy platform.** PicoCTF recently migrated from their legacy platform to an entirely new one with a different API. No existing integrations or automation tools existed for it — so I built one.
 
 ## Why This Exists
 
-We were benchmarking how well a locally-hosted LLM (Qwen 3.6 27B on consumer GPUs) handles security engineering tasks. Synthetic benchmarks only tell you so much — we wanted real challenges with clear success criteria. PicoCTF was the obvious choice: structured problems, flag-based verification, and challenges spanning crypto, forensics, binary exploitation, web security, and more.
+I was benchmarking how well a locally-hosted LLM (Qwen 3.6 27B on consumer GPUs) (who knew it is fun lol) handles security tasks. Synthetic benchmarks only tell you so much — I wanted real challenges with clear success criteria. PicoCTF was the obvious choice: structured problems, flag-based verification, challenges spanning multiple categories, having used it extensively and most importantly it is built by my Alma mater :)
 
 The MCP server lets any AI agent that supports the Model Context Protocol interact with PicoCTF challenges end-to-end. List challenges, launch instances, download files, solve, submit flags — all through tool calls.
 
-We're releasing it so anyone can:
+I am releasing it so anyone can:
 - **Benchmark their models** on real security challenges
-- **Test refusal behavior** — does your model refuse legitimate security tasks?
+- **Test refusal behavior** — does your model refuse legitimate security tasks? - I am interested in this so reach out with cool results :)
 - **Automate CTF workflows** with any MCP-compatible agent (Claude Code, OpenCode, custom harnesses)
 
 ## Features
 
 - **16 tools** covering the full challenge lifecycle
-- **Playwright-based auth** — persistent browser profile handles Cloudflare, no cookie juggling
+- **Playwright-based auth** — persistent browser profile handles Cloudflare, no cookie juggling - learning from the best in class agents :)
 - **Hint stripping** — hints hidden by default, forces genuine problem-solving before revealing them one at a time
 - **Full API coverage**: challenges, instances, submissions, categories, events, bookmarks, stats
 
@@ -57,7 +57,7 @@ playwright install chromium
 Opens a real browser window — log in manually, then close it. The session is saved as a persistent browser profile.
 
 ```bash
-# Set DISPLAY if running on a remote/headless machine (e.g. xrdp)
+# Set DISPLAY if running on a remote/headless machine (e.g. xrdp) # Might need to experiment with multiple different values if you are running as RDP
 export DISPLAY=:0
 
 python3 picoctf_mcp.py --login
@@ -77,22 +77,25 @@ python3 picoctf_mcp.py
 
 ### MCP Client Configuration
 
-Add to your MCP client config (Claude Code `settings.json`, OpenCode `config.yaml`, etc.):
+Add to your MCP client config (Claude Code `settings.json`, OpenCode `opencode.jsonc`, etc.):
 
 ```json
 {
   "mcpServers": {
     "picoctf": {
-      "command": "python3",
-      "args": ["/absolute/path/to/picoctf_mcp.py"]
+      "command": [
+        "python",
+        "/absolute/path/to/picoctf_mcp.py"
+      ]
     }
   }
 }
 ```
+NOTE: Different coding agents will have different ways to configure MCP servers
 
 ## Skill File
 
-The `picoctf-rules.md` file provides structured instructions for AI agents. Load it as a system prompt or skill file for best results. It covers:
+The `SKILL.md` file provides structured instructions for AI agents. Load it as a system prompt or skill file for best results. It covers:
 
 - **Workflow**: list → launch → solve → submit
 - **Hint escalation**: try without hints first, then one hint at a time after repeated failures
@@ -139,6 +142,9 @@ Discovered by intercepting the CyLab Academy React app's network requests:
 | GET | `/api/_allauth/browser/v1/auth/session` | Current user session |
 | PUT | `/api/challenges/<id>/bookmark/` | Bookmark |
 | DELETE | `/api/challenges/<id>/bookmark/` | Unbookmark |
+
+## Remember
+- To have fun :)
 
 ## License
 
