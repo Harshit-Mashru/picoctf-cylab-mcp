@@ -15,6 +15,8 @@ I am releasing it so anyone can:
 - **Test refusal behavior** — does your model refuse legitimate security tasks? - I am interested in this so reach out with cool results :)
 - **Automate CTF workflows** with any MCP-compatible agent (Claude Code, OpenCode, custom harnesses)
 
+Current limitation: hint gating relies on agent-side enforcement, so behavior may vary depending on the MCP client/agent implementation. Future work includes stronger server-side controls
+
 ## Features
 
 - **16 tools** covering the full challenge lifecycle
